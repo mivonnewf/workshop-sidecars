@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Threshold to Outcome · AI: WHY</title>
+<meta name="claude:search" content="A phone-friendly guided worksheet for faculty: pick a discipline, name a threshold concept, find the bottleneck where students get stuck, and rewrite one learning outcome, then decide where AI comes in. Dark navy screens step through three stages with published examples by field. Also called a learning-outcome builder or course design worksheet.">
+<!--
+  DRAFT v6.3, Dec 9, 2026: book removed; quill only, stronger gold, placed below the footer in the page flow so it never sits behind text.
+  DRAFT v6.2, Dec 9, 2026: book raised (21–73% of the screen, per Ivonne's marked screenshot), quill added below it, footer credit now Claude (Opus 5.5).
+  DRAFT v6.1, Dec 9, 2026: works as a Claude page too (two-tap Start over instead of confirm(); Download hidden and a Copy note shown when framed; claude:search meta).
+  DRAFT v6, Dec 9, 2026: adapted for AI: WHY (CLAHS, Virginia Tech, Dec 14): CLAHS discipline list; history worked example only; new 'only the student can supply' and optional 'worth doing' prompts; new save key; manuscript line art drawn for this module replaces the Huxley skeletons. Disciplines without curated, checked sources fall back to Flanagan's subject index (Convention 4).
+  DRAFT v5, Nov 12, 2026: "objective" -> "outcome" throughout (Ivonne).
+  DRAFT v4, Nov 12, 2026: faint line-art background after Huxley 1863 (gestures to the deck's evolution slide); history worked outcome = Ivonne's slide 20 text; image credit in footer.
+  Was DRAFT v3, Oct 22, 2026 (Díaz page and wording verified; Talanquer DOI added). Was DRAFT v2, Oct 21, 2026 (Ivonne's notes applied: example labels, footer, AI step). Built for Hollins AI Friday, Oct 23; reusable elsewhere.
+  Single self-contained file for Netlify. No external calls. Progress saved in this browser only.
+  BEFORE FRIDAY (see handoff): Ivonne's history outcome (placeholder below); confirm biology outcome;
+  Díaz checked Oct 22 (definition p. 1212 OK; areas are on p. 1223, introduced with "such as"); scaffold wording for the outcome step is Claude's draft.
+-->
+<style>
+:root{
+  --bg:#12152B; --surface:#1B1F3B; --surface2:#242949; --border:#343A66;
+  --text:#F0F2F8; --muted:#9AA3BC; --peri:#7B82FF; --peri-h:#9499FF; --gold:#C9B99A;
+  --font:'Avenir Next','Avenir','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --max:600px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:16px 16px 96px}
+header{padding:8px 0 4px}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{font-size:1.6rem;line-height:1.2;margin:.3rem 0 .4rem}
+h2{font-size:1.3rem;line-height:1.25;margin:.2rem 0 .6rem}
+h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--peri);margin:1.2rem 0 .4rem}
+p{margin:.4rem 0 .8rem}
+.muted{color:var(--muted);font-size:.92rem}
+.progress{display:flex;gap:6px;margin:12px 0 18px}
+.progress span{flex:1;height:4px;border-radius:2px;background:var(--border)}
+.progress span.on{background:var(--peri)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0}
+label{display:block;font-weight:600;margin:.9rem 0 .35rem}
+.hint{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:2px}
+select,textarea,input[type=text]{width:100%;font:inherit;font-size:1rem;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px}
+textarea{min-height:96px;resize:vertical}
+select:focus,textarea:focus,input:focus{outline:2px solid var(--peri);outline-offset:1px}
+ol.q{padding-left:1.3rem;margin:.3rem 0}
+ol.q li{margin:.35rem 0}
+details{background:var(--surface2);border:1px solid var(--border);border-radius:12px;margin:12px 0}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--peri);font-size:1.2rem;line-height:1}
+details[open] summary::after{content:"–"}
+.dbody{padding:0 16px 14px}
+.ex{border-top:1px solid var(--border);padding:10px 0}
+.ex:first-child{border-top:0}
+.ex b{display:block}
+.src{font-size:.82rem;color:var(--muted);margin-top:2px}
+.lab{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--peri);font-weight:600;margin-top:10px}
+.gold{color:var(--gold)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:.5rem 0;font-weight:400}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--peri)}
+.btns{display:flex;gap:10px;margin-top:18px}
+button,.btn{appearance:none;border:0;border-radius:12px;font:inherit;font-weight:600;font-size:1rem;padding:14px 18px;cursor:pointer;text-decoration:none;text-align:center}
+.primary{background:var(--peri);color:#0E1024;flex:1}
+.primary:hover{background:var(--peri-h)}
+.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.stack .btn,.stack button{width:100%}
+.summary-row{padding:10px 0;border-top:1px solid var(--border)}
+.summary-row:first-child{border-top:0}
+.summary-row .v{white-space:pre-wrap}
+.empty{color:var(--muted);font-style:italic}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:#1a1a1a;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+footer{margin-top:28px;font-size:.8rem;color:var(--muted)}
+a{color:var(--peri-h);overflow-wrap:anywhere}
+.screen{display:none}
+.screen.active{display:block}
+.quill{display:block;width:min(420px,80%);height:auto;margin:28px auto 0;opacity:.8}
+.wrap{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">AI: WHY · AI-Aware Learning Outcomes</div>
+    <h1>From Threshold to Outcome</h1>
+    <p class="muted">One course, one outcome. Start in the room and finish on your own time. Your answers stay on this device; nothing is collected or sent anywhere unless you email it to yourself at the end.</p>
+  </header>
+  <div class="progress" id="progress"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <!-- 0 START -->
+  <section class="screen" data-step="0">
+    <h2>Start with one course</h2>
+    <label for="disc">Your discipline</label>
+    <select id="disc" data-save>
+      <option value="">Choose…</option>
+      <option value="history">History</option>
+      <option value="english">English (literature, writing, creative writing)</option>
+      <option value="philosophy">Philosophy</option>
+      <option value="religion">Religion and Culture</option>
+      <option value="languages">Modern and Classical Languages and Literatures</option>
+      <option value="polisci">Political Science</option>
+      <option value="sociology">Sociology</option>
+      <option value="communication">Communication</option>
+      <option value="sts">Science, Technology, and Society</option>
+      <option value="hdfs">Human Development and Family Science</option>
+      <option value="education">Education</option>
+      <option value="performing">Performing Arts (music, theatre, cinema)</option>
+      <option value="other">Other</option>
+    </select>
+    <label for="course">Course or topic</label>
+    <input type="text" id="course" data-save placeholder="e.g., HIST 2xxx, unit on primary sources">
+    <label for="orig">A learning outcome you use now <span class="hint">Optional. Paste it if you have it; you'll see it beside your new draft at the end.</span></label>
+    <textarea id="orig" data-save placeholder="Students will…"></textarea>
+    <div class="btns"><button class="primary" data-next>Begin</button></div>
+  </section>
+
+  <!-- 1 THRESHOLD CONCEPT -->
+  <section class="screen" data-step="1">
+    <div class="eyebrow">Step 1 of 3</div>
+    <h2>Name a threshold concept</h2>
+    <p class="muted">A threshold concept changes how a learner sees the field. Once crossed, it's hard to unsee. Start with your own; the published examples come after.</p>
+    <div class="card">
+      <ol class="q">
+        <li>What do students consistently get wrong even after repeated instruction?</li>
+        <li>What do you find hard to explain to a newcomer?</li>
+        <li>What understanding separates a novice from someone who "gets it"?</li>
+        <li>What does your discipline assume students know before graduate work?</li>
+      </ol>
+    </div>
+    <label for="tc">Your threshold concept</label>
+    <textarea id="tc" data-save placeholder="In my field, students have to understand that…"></textarea>
+
+    <details id="tcExamples">
+      <summary>What others in your field have named</summary>
+      <div class="dbody" id="tcList"></div>
+    </details>
+
+    <details>
+      <summary>Examples presented at workshop</summary>
+      <div class="dbody" data-worked="tc"></div>
+    </details>
+
+    <h3>Quick check (Meyer &amp; Land)</h3>
+    <label class="chk"><input type="checkbox" id="c1" data-save> <span><b>Troublesome:</b> counterintuitive, alien, or deceptively simple</span></label>
+    <label class="chk"><input type="checkbox" id="c2" data-save> <span><b>Irreversible:</b> once crossed, you can't unknow it</span></label>
+    <label class="chk"><input type="checkbox" id="c3" data-save> <span><b>Transformative:</b> changes the learner's relationship to the field</span></label>
+
+    <div class="btns"><button class="ghost" data-back>Back</button><button class="primary" data-next>Next: the bottleneck</button></div>
+  </section>
+
+  <!-- 2 BOTTLENECK -->
+  <section class="screen" data-step="2">
+    <div class="eyebrow">Step 2 of 3</div>
+    <h2>Find the bottleneck</h2>
+    <p class="muted">A bottleneck is where students get stuck putting the concept into practice, semester after semester. Start with how it shows up in their work.</p>
+    <label for="mis">How it presents: what do students say or do? <span class="hint">The misconception, in their words if you can.</span></label>
+    <textarea id="mis" data-save placeholder="Students tell me that…"></textarea>
+    <label for="bn">The bottleneck <span class="hint">Keep it tight: the one move they can't yet make.</span></label>
+    <textarea id="bn" data-save placeholder="They get stuck when they have to…"></textarea>
+
+    <details id="bnExamples">
+      <summary>Published bottlenecks in your field</summary>
+      <div class="dbody" id="bnList"></div>
+    </details>
+
+    <details>
+      <summary>Examples presented at workshop</summary>
+      <div class="dbody" data-worked="bn"></div>
+    </details>
+
+    <div class="btns"><button class="ghost" data-back>Back</button><button class="primary" data-next>Next: the outcome</button></div>
+  </section>
+
+  <!-- 3 OUTCOME -->
+  <section class="screen" data-step="3">
+    <div class="eyebrow">Step 3 of 3</div>
+    <h2>Rewrite one outcome</h2>
+    <p class="muted">Write the outcome so the learner does the work at the bottleneck. Then decide where AI comes in.</p>
+    <div class="card" id="origShow"></div>
+    <label for="obj">Your rewritten outcome <span class="hint">One way in: "Students will [do the work at the bottleneck]…, in their own reasoning."</span></label>
+    <textarea id="obj" data-save placeholder="Students will…"></textarea>
+    <label for="ai">Where does AI come in? <span class="hint">Optional. Are there parts of this task that aren't foundational to learning the concept or skill that can be safely outsourced to AI?</span></label>
+    <textarea id="ai" data-save placeholder="AI may…"></textarea>
+    <label for="only">What does this outcome ask that only the student can supply? <span class="hint">Optional. For example: answering for the work and its consequences, making a call they have to defend, being present for it in real time.</span></label>
+    <textarea id="only" data-save placeholder="Only the student can…"></textarea>
+    <label for="worth">If AI has a role: why is this worth doing, and worth doing over other things? <span class="hint">Optional. A reflection you could also ask of students, including what it costs, environmental and ethical costs among them.</span></label>
+    <textarea id="worth" data-save placeholder="This is worth doing because…"></textarea>
+
+    <details>
+      <summary>Examples presented at workshop</summary>
+      <div class="dbody" data-worked="obj"></div>
+    </details>
+
+    <div class="btns"><button class="ghost" data-back>Back</button><button class="primary" data-next>Take it with you</button></div>
+  </section>
+
+  <!-- 4 TAKE IT WITH YOU -->
+  <section class="screen" data-step="4">
+    <h2>Take it with you</h2>
+    <div class="card" id="summary"></div>
+    <div class="stack">
+      <a class="btn primary" id="mailBtn" href="#">Email it to myself</a>
+      <button class="ghost" id="copyBtn">Copy to clipboard</button>
+      <button class="ghost" id="dlBtn">Download as a text file</button>
+    </div>
+    <h3>References for your field</h3>
+    <div id="refs"></div>
+    <div class="btns"><button class="ghost" data-back>Back</button><button class="ghost" id="resetBtn">Start over</button></div>
+  </section>
+
+  <footer>
+    Ivonne Wallace Fuentes · Center for Excellence in Teaching and Learning, Virginia Tech<br>Built in Dialogue with Claude (Opus 5.5)<br><span style="opacity:.75">AI: WHY · AI in the Classroom, December 14, 2026. Quill: line drawing made for this module.</span>
+  </footer>
+  <img class="quill" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjIwIDIwIDYwMCAxNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0M5Qjk5QSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCBkPSJNNDAgMTEyIEwxNTAgMTAwIi8+PHBhdGggZD0iTTQwIDExMiBsMTQgLTggbC0yIDEwIHoiIGZpbGw9IiNDOUI5OUEiIGZpbGwtb3BhY2l0eT0iLjM1Ii8+CjxwYXRoIGQ9Ik0xNTAgMTAwIEMyNjAgODAgNDIwIDcwIDYwMCA0MiIvPgo8cGF0aCBkPSJNMTUwIDEwMCBDMjQwIDQwIDQyMCAyMCA2MDAgNDIgQzQ3MCA3MCAzMzAgMTA0IDE1MCAxMDAgWiIvPgo8cGF0aCBkPSJNMTUwIDEwMCBDMjYwIDEyOCA0MzAgMTIwIDU2MCA4OCIvPgo8ZyBzdHJva2Utd2lkdGg9IjEuMiI+PHBhdGggZD0iTTE1MCAxMDAgcTE4IC0yMyAzNCAtNDIiIG9wYWNpdHk9Ii43Ii8+PHBhdGggZD0iTTE1MCAxMDAgcTE2IDE1IDMwIDI1IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMTc5IDk3IHExOCAtMjUgMzQgLTQ1IiBvcGFjaXR5PSIuNyIvPjxwYXRoIGQ9Ik0xNzkgOTcgcTE2IDE2IDMwIDI3IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMjA4IDk1IHExOCAtMjYgMzQgLTQ4IiBvcGFjaXR5PSIuNyIvPjxwYXRoIGQ9Ik0yMDggOTUgcTE2IDE3IDMwIDI5IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMjM4IDkzIHExOCAtMjggMzQgLTUxIiBvcGFjaXR5PSIuNyIvPjxwYXRoIGQ9Ik0yMzggOTMgcTE2IDE4IDMwIDMxIiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMjY3IDkyIHExOCAtMzAgMzQgLTU0IiBvcGFjaXR5PSIuNyIvPjxwYXRoIGQ9Ik0yNjcgOTIgcTE2IDE5IDMwIDMzIiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMjk2IDkxIHExOCAtMzIgMzQgLTU3IiBvcGFjaXR5PSIuNyIvPjxwYXRoIGQ9Ik0yOTYgOTEgcTE2IDIwIDMwIDM0IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMzI1IDkwIHExOCAtMzMgMzQgLTYwIiBvcGFjaXR5PSIuNyIvPjxwYXRoIGQ9Ik0zMjUgOTAgcTE2IDIxIDMwIDM2IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMzU1IDkwIHExOCAtMzUgMzQgLTY0IiBvcGFjaXR5PSIuNyIvPjxwYXRoIGQ9Ik0zNTUgOTAgcTE2IDIyIDMwIDM4IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNMzg0IDkxIHExOCAtMzYgMzQgLTY1IiBvcGFjaXR5PSIuNyIvPjxwYXRoIGQ9Ik0zODQgOTEgcTE2IDIzIDMwIDM5IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNNDEzIDkyIHExOCAtMzQgMzQgLTYyIiBvcGFjaXR5PSIuNyIvPjxwYXRoIGQ9Ik00MTMgOTIgcTE2IDIyIDMwIDM3IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNNDQyIDkzIHExOCAtMzMgMzQgLTU5IiBvcGFjaXR5PSIuNyIvPjxwYXRoIGQ9Ik00NDIgOTMgcTE2IDIxIDMwIDM2IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNNDcyIDk1IHExOCAtMzEgMzQgLTU2IiBvcGFjaXR5PSIuNyIvPjxwYXRoIGQ9Ik00NzIgOTUgcTE2IDIwIDMwIDM0IiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNNTAxIDk3IHExOCAtMjkgMzQgLTUzIiBvcGFjaXR5PSIuNyIvPjxwYXRoIGQ9Ik01MDEgOTcgcTE2IDE5IDMwIDMyIiBvcGFjaXR5PSIuNTUiLz48cGF0aCBkPSJNNTMwIDEwMCBxMTggLTI4IDM0IC01MCIgb3BhY2l0eT0iLjciLz48cGF0aCBkPSJNNTMwIDEwMCBxMTYgMTggMzAgMzAiIG9wYWNpdHk9Ii41NSIvPjwvZz48L3N2Zz4=" alt="" aria-hidden="true">
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "tc-module-aiwhy-2026-v6";
+  var FLANAGAN = "https://www.ee.ucl.ac.uk/~mflanaga/thresholds.html";
+  var FLANAGAN_SUBJ = "https://www.ee.ucl.ac.uk/mflanaga/thresholds_subjects.html";
+
+  var CORE_REFS = [
+    "Meyer, Jan H. F., and Ray Land. “Threshold Concepts and Troublesome Knowledge.” ETL Project Occasional Report 4, 2003.",
+    "Pace, David, and Joan Middendorf, eds. Decoding the Disciplines. New Directions for Teaching and Learning 98. Jossey-Bass, 2004.",
+    "Flanagan, Mick. Threshold Concepts: bibliography by subject. " + FLANAGAN_SUBJ
+  ];
+
+  var WORKED = {
+    history: { label:"History",
+      mis:"Primary sources are better than secondary sources because they are closer to the event.",
+      tc:"There is no unmediated access to the past: sources are artifacts, not windows.",
+      bn:"Reading a source while analyzing its mediation.",
+      obj:"Identify and analyze how context and contingency mediate primary and secondary sources, and show in their own reasoning how these sources are not transparent windows into the past.", draft:false }
+  };
+
+  // Curated from published sources (curation file, Oct 21). Named concepts only; no quoted definitions except where marked for re-check.
+  var DATA = {
+    history: {
+      tcIntro: "History's best-documented work names bottlenecks rather than threshold concepts; see Step 2. The session's worked example is one candidate.",
+      tcs: [],
+      bnIntro: "From interviews with history faculty at Indiana University, the History Learning Project lists bottlenecks such as these five. The one cited in almost every interview: students' misconceptions about history as a discipline.",
+      bns: [
+        {name:"The nature of the historical discipline and historical analysis"},
+        {name:"Drawing evidence from primary sources, secondary sources, and textbooks"},
+        {name:"Recognizing and producing arguments"},
+        {name:"Learning how to use library resources for research"},
+        {name:"Writing historically"}
+      ],
+      bnSrc: "Díaz, Middendorf, Pace & Shopkow (2008), p. 1223",
+      refs: [
+        "Díaz, Arlene, Joan Middendorf, David Pace, and Leah Shopkow. “The History Learning Project: A Department ‘Decodes’ Its Students.” Journal of American History 94, no. 4 (2008): 1211–24. https://hlp.sitehost.iu.edu/articles/diaz_et_al_2008__the_hlp_a_department_decodes_its_students.pdf",
+        "History Learning Project (articles and activities): https://hlp.sitehost.iu.edu/"
+      ]
+    },
+    english: {
+      tcs: [
+        {name:"Text; meaning; context; form; reading", note:"Each has a commonsense and a disciplinary sense. The gap between them is where students stumble, and a ready misconception prompt.", src:"Corrigan (2019)"},
+        {name:"Writing studies: thirty-seven threshold concepts of writing", note:"A book to consult; for creative writing, start here.", src:"Adler-Kassner & Wardle, eds. (2015; classroom ed. 2016)"}
+      ],
+      bns: [],
+      refs: [
+        "Corrigan, Paul T. “Threshold Concepts in Literary Studies.” Teaching & Learning Inquiry 7, no. 1 (2019): 3–17. https://doi.org/10.20343/teachlearninqu.7.1.2",
+        "Adler-Kassner, Linda, and Elizabeth Wardle, eds. Naming What We Know: Threshold Concepts of Writing Studies. Utah State University Press, 2015; Classroom Edition 2016."
+      ]
+    },
+    other: { tcs: [], bns: [], refs: [] }
+  };
+
+  // ---------- state ----------
+  var state = {step:0};
+  function load(){ try{ var s = localStorage.getItem(KEY); if(s){ state = JSON.parse(s) || {step:0}; } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
+  function linkify(s){ return esc(s).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>'); }
+  function val(id){ return (state[id] || "").trim(); }
+
+  var fields = document.querySelectorAll("[data-save]");
+  fields.forEach(function(el){
+    var evt = (el.type === "checkbox" || el.tagName === "SELECT") ? "change" : "input";
+    el.addEventListener(evt, function(){
+      state[el.id] = (el.type === "checkbox") ? el.checked : el.value;
+      save();
+      if(el.id === "disc") renderDisc();
+    });
+  });
+  function restoreFields(){
+    fields.forEach(function(el){
+      if(el.type === "checkbox") el.checked = !!state[el.id];
+      else if(state[el.id] != null) el.value = state[el.id];
+    });
+  }
+
+  // ---------- rendering ----------
+  function exItem(x, src){
+    return '<div class="ex"><b>' + esc(x.name) + '</b>' + (x.note ? '<div>' + esc(x.note) + '</div>' : '') +
+      ((x.src || src) ? '<div class="src">' + esc(x.src || src) + '</div>' : '') + '</div>';
+  }
+  function renderDisc(){
+    var d = DATA[state.disc] || null;
+    var tcHtml = "", bnHtml = "";
+    if(!d || state.disc === "other" || !state.disc){
+      var msg = '<p>Browse Mick Flanagan’s bibliography of threshold-concept research by subject: <a href="' + FLANAGAN_SUBJ + '" target="_blank" rel="noopener">subject index</a>.</p>';
+      tcHtml = bnHtml = msg;
+    } else {
+      if(d.tcIntro) tcHtml += '<p class="muted">' + esc(d.tcIntro) + '</p>';
+      d.tcs.forEach(function(x){ tcHtml += exItem(x); });
+      if(d.tcNote) tcHtml += '<p class="muted">' + esc(d.tcNote) + '</p>';
+      if(d.bnIntro) bnHtml += '<p class="muted">' + esc(d.bnIntro) + '</p>';
+      d.bns.forEach(function(x){ bnHtml += exItem(x, d.bnSrc); });
+      if(!d.bns.length) bnHtml += '<p class="muted">No published bottleneck study for this field yet in our list. The session’s worked examples show the move; Flanagan’s <a href="' + FLANAGAN_SUBJ + '" target="_blank" rel="noopener">subject index</a> has more.</p>';
+      tcHtml += '<p class="muted">These are starting points to compare with yours, not a menu. More: <a href="' + FLANAGAN_SUBJ + '" target="_blank" rel="noopener">Flanagan’s subject index</a>.</p>';
+    }
+    bnHtml = '<p class="muted"><b>Bottleneck:</b> “places where significant numbers of students are unable to grasp basic concepts or successfully complete important tasks” (Díaz et al. 2008, p. 1212).</p>' + bnHtml;
+    $("tcList").innerHTML = tcHtml;
+    $("bnList").innerHTML = bnHtml;
+  }
+  function renderWorked(){
+    document.querySelectorAll("[data-worked]").forEach(function(box){
+      var which = box.getAttribute("data-worked"), html = "";
+      ["history"].forEach(function(k){
+        var w = WORKED[k];
+        html += '<div class="ex"><b>' + w.label + '</b>';
+        if(which === "tc"){ html += '<div class="lab">Threshold concept</div><div>' + esc(w.tc) + '</div>'; }
+        if(which === "bn"){ html += '<div class="lab">How it presents</div><div>“' + esc(w.mis) + '”</div><div class="lab">Bottleneck</div><div>' + esc(w.bn) + '</div>'; }
+        if(which === "obj"){ html += '<div class="lab">Bottleneck</div><div>' + esc(w.bn) + '</div><div class="lab">Rewritten outcome</div><div' + (w.draft ? ' class="gold"' : '') + '>' + esc(w.obj) + '</div>'; }
+        html += '</div>';
+      });
+      box.innerHTML = html;
+    });
+  }
+  function discLabel(){ var o = $("disc").selectedOptions[0]; return (o && o.value) ? o.textContent : ""; }
+  function refsFor(){
+    var d = DATA[state.disc]; var r = (d && d.refs) ? d.refs.slice() : [];
+    return r.concat(CORE_REFS);
+  }
+  function summaryText(){
+    var L = [];
+    L.push("FROM THRESHOLD TO OUTCOME");
+    if(discLabel() || val("course")) L.push([discLabel(), val("course")].filter(Boolean).join(" — "));
+    L.push("");
+    L.push("Threshold concept: " + (val("tc") || "—"));
+    L.push("How it presents: " + (val("mis") || "—"));
+    L.push("Bottleneck: " + (val("bn") || "—"));
+    if(val("orig")) L.push("Original outcome: " + val("orig"));
+    L.push("Rewritten outcome: " + (val("obj") || "—"));
+    if(val("ai")) L.push("Where AI comes in: " + val("ai"));
+    if(val("only")) L.push("Only the student can supply: " + val("only"));
+    if(val("worth")) L.push("Why it is worth doing: " + val("worth"));
+    return L.join("\n");
+  }
+  function fullText(){
+    return summaryText() + "\n\nREFERENCES\n" + refsFor().map(function(r){return "- " + r;}).join("\n") +
+      "\n\nIvonne Wallace Fuentes, CETL, Virginia Tech\nBuilt in Dialogue with Claude (Opus 5.5)\n";
+  }
+  function renderSummary(){
+    var rows = [["Discipline / course", [discLabel(), val("course")].filter(Boolean).join(" — ")],
+      ["Threshold concept", val("tc")], ["How it presents", val("mis")], ["Bottleneck", val("bn")],
+      ["Original outcome", val("orig")], ["Rewritten outcome", val("obj")], ["Where AI comes in", val("ai")], ["Only the student can supply", val("only")], ["Why it is worth doing", val("worth")]];
+    $("summary").innerHTML = rows.filter(function(r){ return r[1] || ["Original outcome","Where AI comes in","Only the student can supply","Why it is worth doing"].indexOf(r[0]) < 0; })
+      .map(function(r){ return '<div class="summary-row"><div class="lab">' + r[0] + '</div><div class="v' + (r[1] ? '' : ' empty') + '">' + (r[1] ? esc(r[1]) : 'Not filled in yet') + '</div></div>'; }).join("");
+    $("refs").innerHTML = refsFor().map(function(r){ return '<p class="src">' + linkify(r) + '</p>'; }).join("");
+    var body = summaryText() + "\n\nKey references:\n" + refsFor().slice(0,3).map(function(r){return "- " + r;}).join("\n") +
+      "\n\n(Full list: use “Download” on the page.)";
+    $("mailBtn").href = "mailto:?subject=" + encodeURIComponent("My rewritten learning outcome") + "&body=" + encodeURIComponent(body);
+  }
+  function renderOrig(){
+    var o = val("orig");
+    $("origShow").innerHTML = o ? '<div class="lab">Your outcome now</div><div>' + esc(o) + '</div>' : '<div class="muted">No current outcome pasted. That’s fine: write a new one.</div>';
+  }
+
+  // ---------- navigation ----------
+  var screens = document.querySelectorAll(".screen");
+  function show(n){
+    state.step = Math.max(0, Math.min(4, n)); save();
+    screens.forEach(function(s){ s.classList.toggle("active", +s.getAttribute("data-step") === state.step); });
+    document.querySelectorAll("#progress span").forEach(function(b,i){ b.classList.toggle("on", i <= state.step); });
+    if(state.step === 3) renderOrig();
+    if(state.step === 4) renderSummary();
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll("[data-next]").forEach(function(b){ b.addEventListener("click", function(){ show(state.step + 1); }); });
+  document.querySelectorAll("[data-back]").forEach(function(b){ b.addEventListener("click", function(){ show(state.step - 1); }); });
+
+  function toast(msg){ var t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 1800); }
+  $("copyBtn").addEventListener("click", function(){
+    var txt = fullText();
+    function fallback(){ var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); toast("Copied"); }catch(e){ toast("Copy didn’t work; try Download"); } document.body.removeChild(ta); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ toast("Copied"); }, fallback); } else fallback();
+  });
+  $("dlBtn").addEventListener("click", function(){
+    var blob = new Blob([fullText()], {type:"text/plain"});
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "threshold-to-outcome.txt";
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  $("resetBtn").addEventListener("click", function(){
+    var rb = $("resetBtn");
+    if(!rb.dataset.armed){ rb.dataset.armed = "1"; rb.textContent = "Tap again to clear your answers"; setTimeout(function(){ delete rb.dataset.armed; rb.textContent = "Start over"; }, 4000); return; }
+    delete rb.dataset.armed; rb.textContent = "Start over";
+    state = {step:0}; save(); restoreFields(); fields.forEach(function(el){ if(el.type === "checkbox") el.checked = false; else el.value = ""; }); renderDisc(); show(0);
+  });
+
+  var framed = false; try{ framed = window.self !== window.top; }catch(e){ framed = true; }
+  if(framed){ $("dlBtn").style.display = "none"; var n = document.createElement("p"); n.className = "muted"; n.textContent = "If the email button does nothing on your device, use Copy and paste it into a note or email."; $("copyBtn").insertAdjacentElement("afterend", n); }
+  load(); restoreFields(); renderDisc(); renderWorked(); show(state.step || 0);
+})();
+</script>
+</body>
+</html>
